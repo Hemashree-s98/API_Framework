@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Amazon SNS API Test Suite" verbose="2" parallel="tests" thread-count="2">
+
+    <listeners>
+        <listener class-name="org.example.listener.TestListener"/>
+    </listeners>
+
+    <test name="SNS API Tests" enabled="true">
+        <classes>
+            <class name="org.example.tests.AmazonSNSAPITest">
+                <methods>
+                    <include name="testPublishMessage"/>
+                    <include name="testCreateTopic"/>
+                    <include name="testGetTopicAttributes"/>
+                    <include name="testDeleteTopic"/>
+                    <include name="testPublishMessageWithoutMessage"/>
+                    <include name="testPublishResponseTime"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

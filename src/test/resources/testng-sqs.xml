@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Amazon SQS API Test Suite" verbose="2" parallel="tests" thread-count="2">
+
+    <listeners>
+        <listener class-name="org.example.listener.TestListener"/>
+    </listeners>
+
+    <test name="SQS API Tests" enabled="true">
+        <classes>
+            <class name="org.example.tests.AmazonSQSAPITest">
+                <methods>
+                    <include name="testSendMessage"/>
+                    <include name="testReceiveMessage"/>
+                    <include name="testDeleteMessage"/>
+                    <include name="testSendBatchMessages"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>
+

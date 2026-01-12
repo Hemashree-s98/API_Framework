@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Complete API Test Suite" verbose="2" parallel="tests" thread-count="4">
+
+    <listeners>
+        <listener class-name="org.example.listener.TestListener"/>
+    </listeners>
+
+    <!-- SNS Tests -->
+<!--    <test name="SNS API Tests" enabled="true">-->
+<!--        <classes>-->
+<!--            <class name="org.example.tests.AmazonSNSAPITest"/>-->
+<!--        </classes>-->
+<!--    </test>-->
+
+<!--    &lt;!&ndash; SQS Tests &ndash;&gt;-->
+<!--    <test name="SQS API Tests" enabled="true">-->
+<!--       <classes>-->
+<!--            <class name="org.example.tests.AmazonSQSAPITest"/>-->
+<!--        </classes>-->
+<!--    </test>-->
+
+    <!-- SQS Tests -->
+    <test name="User Service API Tests" enabled="true">
+        <classes>
+            <class name="org.example.tests.JsonPlaceholderPostsAPITest"/>
+        </classes>
+    </test>
+</suite>
+

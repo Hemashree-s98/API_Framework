@@ -1,0 +1,70 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '2.7.13'
+    id 'io.spring.dependency-management' version '1.1.4'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(11)
+    }
+    sourceCompatibility = JavaVersion.VERSION_11
+    targetCompatibility = JavaVersion.VERSION_11
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Spring Boot
+    implementation 'org.springframework.boot:spring-boot-starter'
+
+    // TestNG Framework
+    testImplementation 'org.testng:testng:7.9.0'
+    // Spring Boot test utilities (provides SpringBootTest annotation)
+    testImplementation 'org.springframework.boot:spring-boot-starter-test:2.7.13'
+
+    // REST API Testing (needed by main client classes)
+    implementation 'io.rest-assured:rest-assured:5.4.0'
+    implementation 'io.rest-assured:json-path:5.4.0'
+    implementation 'io.rest-assured:xml-path:5.4.0'
+
+    // JSON Processing
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.16.1'
+    implementation 'com.fasterxml.jackson.core:jackson-annotations:2.16.1'
+    implementation 'com.google.code.gson:gson:2.10.1'
+
+    // Logging
+    implementation 'org.springframework.boot:spring-boot-starter-logging'
+    implementation 'ch.qos.logback:logback-core:1.5.0'
+    implementation 'ch.qos.logback:logback-classic:1.5.0'
+    implementation 'org.slf4j:slf4j-api:2.0.11'
+
+    // Reporting
+    implementation 'com.relevantcodes:extentreports:2.41.2'
+    testImplementation 'org.apache.poi:poi:5.2.5'
+    testImplementation 'org.apache.poi:poi-ooxml:5.2.5'
+
+    // Additional Utilities
+    testImplementation 'com.google.guava:guava:32.1.3-jre'
+    testImplementation 'org.apache.commons:commons-lang3:3.14.0'
+    testImplementation 'commons-io:commons-io:2.15.1'
+
+    // Database Support (optional)
+    implementation 'org.springframework.boot:spring-boot-starter-data-jdbc'
+    implementation 'com.h2database:h2:2.2.224'
+}
+
+tasks.named('test') {
+    useTestNG()
+
+    testLogging {
+        events "passed", "skipped", "failed"
+        exceptionFormat "full"
+        showStandardStreams true
+    }
+}
